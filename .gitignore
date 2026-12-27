@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 timeline*.csv
+build/
+dist/
+*.egg-info/
+capture*.csv
+run*.svg

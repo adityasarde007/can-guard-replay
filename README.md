@@ -1,104 +1,91 @@
 # CAN Guard Replay
 
-How much delay does a routine frame add if it starts just before an urgent one?
-This small Python tool replays a CSV of scheduled releases on one Classical CAN
-bus. Compare guard windows, count deadline misses and export a timeline you can
-inspect in a spreadsheet. Runs offline using the Python standard library.
+**Can a short pause before an urgent CAN message prevent a missed deadline?**
+Replay a traffic schedule, change the pause and see which messages benefit or
+wait longer. This offline Python simulator models one Classical CAN bus with
+11-bit data frames. It runs without a CAN adapter or third-party runtime packages.
 
-## Try it
+[Run the examples](#quick-start) · [Model and CSV reference](MODEL.md) ·
+[Compare a bench capture](BENCH.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-From this directory, run the following commands with Python 3.9 or later.
-On Windows, replace `python3` with `py -3` if needed.
+![Three simulated schedules. At 540 microseconds, urgent misses fall from three to one while two routine frames become late.](example.svg)
+
+## Quick start
+
+Download and extract the [source ZIP](https://github.com/adityasarde007/can-guard-replay/archive/refs/heads/main.zip).
+Open a terminal inside the extracted directory. Use Python 3.9 or later.
+On Windows, use `py -3` in place of `python3`.
 
 ```sh
 python3 can_guard.py example.csv
-python3 can_guard.py example.csv --guards 0 200 540 1080 --timeline timeline.csv
-python3 can_guard.py example.csv --guards 0 540 --json
-python3 -m unittest -v
+python3 can_guard.py example.csv --timeline timeline.csv --svg run.svg
+python3 can_guard.py powertrain.csv --horizon-us 30000 --by-id
 ```
 
-The bundled ten-frame example is **synthetic**. Each row uses an illustrative
-540 µs bus occupancy budget. The results below come from the default run.
+Open `run.svg` in a browser to inspect the chart. Hover over a bar for its
+release, start, completion and deadline. The red triangles mark late frames.
+Open `timeline.csv` in a spreadsheet and filter `missed` to 1.
+Use fresh filenames on subsequent runs. Existing files are protected.
 
-| Guard (µs) | Urgent misses / 4 | Routine misses / 4 | Peer misses / 2 | Longest routine wait (µs) |
+## Reading the result
+
+The ten frames in [example.csv](example.csv) are synthetic. In this example
+each frame occupies 540 µs, including the gap before arbitration resumes.
+
+| Guard | Urgent misses | Routine misses | Peer misses | Longest routine wait |
 | ---: | ---: | ---: | ---: | ---: |
-| 0 | 3 | 0 | 0 | 760 |
-| 540 | 1 | 2 | 0 | 2740 |
-| 1080 | 1 | 3 | 0 | 2740 |
+| 0 µs | 3 / 4 | 0 / 4 | 0 / 2 | 760 µs |
+| 540 µs | 1 / 4 | 2 / 4 | 0 / 2 | 2,740 µs |
+| 1,080 µs | 1 / 4 | 3 / 4 | 0 / 2 | 2,740 µs |
 
-At 800 µs the routine frame can start immediately with a zero guard. It occupies
-the bus until 1340 µs. The urgent request at 1000 µs therefore finishes at
-1880 µs, taking 880 µs against a 700 µs deadline. With a 540 µs guard the
-routine frame waits, so the urgent frame finishes at 1540 µs.
+At 800 µs, a routine frame starts on an idle bus. It holds the bus until
+1,340 µs. An urgent request released at 1,000 µs finishes at 1,880 µs,
+exceeding its 700 µs budget by 180 µs. With the 540 µs guard, the routine
+frame waits. The urgent request finishes at 1,540 µs and meets its deadline.
 
-Why is there still an urgent miss? Look at the peer arriving at 2950 µs.
-Its transmission can occupy the bus until 3490 µs even when the local sender
-holds back. Widening the guard to 1080 µs delays another routine frame at
-8200 µs without improving the urgent count. These outcomes depend on the
-release times and deadlines in this example.
+A local guard cannot stop traffic from another controller. At 2,950 µs a
+peer can occupy the bus until 3,490 µs, delaying the urgent release at
+3,000 µs. Making the guard wider costs another routine deadline without
+reducing urgent misses in this schedule.
 
-## Prepare a schedule
+## Try a periodic workload
 
-Use UTF-8 CSV with the following header. Times are whole microseconds.
+[powertrain.csv](powertrain.csv) models five fictional traffic streams.
+Try the following command to compare four settings over 30 ms.
 
-```csv
-release_us,can_id,kind,duration_us,deadline_us
-800,0x600,routine,540,1500
-1000,0x100,urgent,540,700
+```sh
+python3 can_guard.py powertrain.csv --horizon-us 30000 --guards 0 200 540 1080 --by-id --timeline timeline-ecu.csv
 ```
 
-| Column | Meaning |
-| --- | --- |
-| `release_us` | When the frame becomes ready to send, relative to a common origin. Zero is allowed. |
-| `can_id` | Hexadecimal 11-bit identifier from `0x000` through `0x7FF`. Use one kind per ID. |
-| `kind` | `urgent` for a predictable local release, `routine` for deferrable local traffic, or `peer` for other nodes. |
-| `duration_us` | Positive bus occupancy through the next arbitration opportunity. Include any spacing you want to model. |
-| `deadline_us` | Positive time budget from release to the end of occupancy. Exact equality counts as on time. |
+Check ID `0x100`. Its six urgent requests all miss at zero guard. At
+540 µs, two miss. Peer `0x300` starts just before those two releases.
+The largest wait for routine ID `0x600` increases from 0 to 1,010 µs.
+The [worked example](MODEL.md#periodic-example) walks through both cases.
 
-Use sender-side ready times. A receive-only CAN trace usually records frames
-after arbitration, so using those timestamps as releases will hide queueing.
-Choose durations appropriate for your bit rate and frame format.
+## Automate a check
 
-## Scheduling and output
+```sh
+python3 can_guard.py example.csv --guards 0 540 --json
+python3 can_guard.py powertrain.csv --horizon-us 30000 --fail-on-miss peer
+python3 -m unittest discover -v
+```
 
-1. A local routine frame cannot start during the interval
-   `[next urgent release - guard, next urgent release)`. A zero guard disables
-   this rule. Overlapping windows can keep routine traffic waiting.
-2. At each free bus instant, the smallest eligible identifier wins. Ties go to
-   the earliest release and then input order. Once started, a frame runs to
-   completion. A waiting peer can use the bus during a local guard.
-3. The simulator advances to the next release when the bus would be idle.
-   All released frames eventually drain after the last input.
+The deadline check returns exit code **1** for a miss in the selected
+traffic class, **2** for an input or output error and **0** on success.
+Use `--fail-on-miss any` to check every class. Without a deadline check,
+the program reports misses and exits normally.
 
-The table and JSON group frames by guard and kind. `max_wait_us` measures the
-longest wait before starting. `p95_us` (nearest rank) and `max_us` measure
-response from release through the end of occupancy. For small samples p95
-often equals the maximum. A timeline uses one-based input order, a missed
-flag of 0 or 1 and one row per frame per distinct guard. Choose a new output
-path each run to protect previous results.
+For an optional command-line install, run `python3 -m pip install .` in a
+virtual environment from the extracted directory. This installs `can-guard`
+and `can-guard-compare`. Keep the example CSVs from the source directory.
 
-## Boundaries and validation
+## Limits
 
-The model assumes perfect knowledge of future local urgent releases, a common
-clock, a finite queue of input events, unlimited buffering and immediate
-arbitration. It abstracts controller mailboxes and accepts fixed durations
-instead of calculating bit stuffing. It omits retransmissions, errors,
-clock drift, extended IDs and CAN FD. It neither connects to hardware nor
-provides a worst-case timing guarantee.
+The simulator knows future urgent release times and assumes fixed occupancy,
+unlimited queues and ideal arbitration. Real firmware can introduce scheduling
+jitter, clock differences and controller buffer limits. Use the
+[bench guide](BENCH.md) to compare an independently recorded run.
 
-Tests cover simultaneous releases, boundary conditions, deadline equality,
-malformed schedules and export behavior. A separate microsecond-step
-reference scheduler checks 250 reproducible, randomly generated cases.
-
-For background, see [Texas Instruments, Introduction to the Controller Area
-Network (CAN), section 4.1](https://www.ti.com/lit/an/sloa101b/sloa101b.pdf)
-on identifier arbitration. The local guard is an experimental sender policy.
-
-## Contributing
-
-For a timing discrepancy, include a minimal synthetic CSV, the command,
-the expected transmission order and the observed output. Remove private
-data from examples. For changes to scheduling, add a regression case and
-run the test command above.
-
-Released under the [MIT License](LICENSE).
+All example results are simulations. The tool sends no CAN traffic and provides
+no worst-case timing guarantee. See [model assumptions](MODEL.md#scope) before
+interpreting results.

@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 476" width="1100" height="476" role="img" aria-labelledby="title desc">
+<title id="title">CAN bus occupancy by guard window</title>
+<desc id="desc">Each row uses one guard. Triangles below frames mark deadline misses. Time starts at the first release.</desc>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36.00" y="36" fill="#007968" font-size="13" font-weight="700" text-anchor="start">CAN GUARD REPLAY    /    SIMULATION</text>
+<text x="36.00" y="76" fill="#112e47" font-size="29" font-weight="700" text-anchor="start">Bus occupancy</text>
+<rect x="526" y="59" width="15" height="15" rx="3" fill="#1555a5"/>
+<text x="549.00" y="72" fill="#112e47" font-size="15" font-weight="400" text-anchor="start">Urgent</text>
+<rect x="644" y="59" width="15" height="15" rx="3" fill="#007968"/>
+<text x="667.00" y="72" fill="#112e47" font-size="15" font-weight="400" text-anchor="start">Routine</text>
+<rect x="767" y="59" width="15" height="15" rx="3" fill="#77519c"/>
+<text x="790.00" y="72" fill="#112e47" font-size="15" font-weight="400" text-anchor="start">Peer</text>
+<path fill="#c03921" d="M870.00 60l6 10h-12z"/>
+<text x="886.00" y="72" fill="#112e47" font-size="15" font-weight="400" text-anchor="start">Missed deadline</text>
+<text x="36.00" y="121" fill="#4c657a" font-size="13" font-weight="700" text-anchor="start">GUARD</text>
+<text x="172.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M172.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="260.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M260.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="348.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M348.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="436.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">3,000</text>
+<path d="M436.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="524.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">4,000</text>
+<path d="M524.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="612.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">5,000</text>
+<path d="M612.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="700.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">6,000</text>
+<path d="M700.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="788.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">7,000</text>
+<path d="M788.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="876.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">8,000</text>
+<path d="M876.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="964.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">9,000</text>
+<path d="M964.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="1052.00" y="121" fill="#4c657a" font-size="14" font-weight="400" text-anchor="middle">10,000</text>
+<path d="M1052.00 133V406" stroke="#d7e1ea" stroke-dasharray="3 4"/>
+<text x="36.00" y="163" fill="#112e47" font-size="18" font-weight="700" text-anchor="start">0 µs</text>
+<text x="36.00" y="186" fill="#4c657a" font-size="14" font-weight="400" text-anchor="start">3 late / 10</text>
+<rect x="172" y="150" width="880" height="40" fill="#e5ebf1"/>
+<g><title>0x600 routine | release 800, start 800, end 1340, response 540, deadline 1500 µs</title>
+<rect x="172.00000" y="150" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="195.76" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+</g>
+<g><title>0x100 urgent | release 1000, start 1340, end 1880, response 880, deadline 700 µs</title>
+<rect x="219.52000" y="150" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="243.28" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+<path fill="#c03921" d="M243.28 194l6 10h-12z"/>
+</g>
+<g><title>0x600 routine | release 2800, start 2800, end 3340, response 540, deadline 1500 µs</title>
+<rect x="348.00000" y="150" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="371.76" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+</g>
+<g><title>0x100 urgent | release 3000, start 3340, end 3880, response 880, deadline 700 µs</title>
+<rect x="395.52000" y="150" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="419.28" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+<path fill="#c03921" d="M419.28 194l6 10h-12z"/>
+</g>
+<g><title>0x280 peer | release 2950, start 3880, end 4420, response 1470, deadline 2000 µs</title>
+<rect x="443.04000" y="150" width="47.52000" height="40" fill="#77519c" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="466.80" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">280</text>
+</g>
+<g><title>0x300 peer | release 3100, start 4420, end 4960, response 1860, deadline 2000 µs</title>
+<rect x="490.56000" y="150" width="47.52000" height="40" fill="#77519c" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="514.32" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">300</text>
+</g>
+<g><title>0x600 routine | release 4200, start 4960, end 5500, response 1300, deadline 1500 µs</title>
+<rect x="538.08000" y="150" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="561.84" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+</g>
+<g><title>0x100 urgent | release 5000, start 5500, end 6040, response 1040, deadline 700 µs</title>
+<rect x="585.60000" y="150" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="609.36" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+<path fill="#c03921" d="M609.36 194l6 10h-12z"/>
+</g>
+<g><title>0x600 routine | release 8200, start 8200, end 8740, response 540, deadline 1500 µs</title>
+<rect x="823.20000" y="150" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="846.96" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+</g>
+<g><title>0x100 urgent | release 9000, start 9000, end 9540, response 540, deadline 700 µs</title>
+<rect x="893.60000" y="150" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="917.36" y="175" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+</g>
+<text x="36.00" y="255" fill="#112e47" font-size="18" font-weight="700" text-anchor="start">540 µs</text>
+<text x="36.00" y="278" fill="#4c657a" font-size="14" font-weight="400" text-anchor="start">3 late / 10</text>
+<rect x="172" y="242" width="880" height="40" fill="#e5ebf1"/>
+<g><title>0x100 urgent | release 1000, start 1000, end 1540, response 540, deadline 700 µs</title>
+<rect x="189.60000" y="242" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="213.36" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+</g>
+<g><title>0x600 routine | release 800, start 1540, end 2080, response 1280, deadline 1500 µs</title>
+<rect x="237.12000" y="242" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="260.88" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+</g>
+<g><title>0x280 peer | release 2950, start 2950, end 3490, response 540, deadline 2000 µs</title>
+<rect x="361.20000" y="242" width="47.52000" height="40" fill="#77519c" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="384.96" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">280</text>
+</g>
+<g><title>0x100 urgent | release 3000, start 3490, end 4030, response 1030, deadline 700 µs</title>
+<rect x="408.72000" y="242" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="432.48" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+<path fill="#c03921" d="M432.48 286l6 10h-12z"/>
+</g>
+<g><title>0x300 peer | release 3100, start 4030, end 4570, response 1470, deadline 2000 µs</title>
+<rect x="456.24000" y="242" width="47.52000" height="40" fill="#77519c" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="480.00" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">300</text>
+</g>
+<g><title>0x100 urgent | release 5000, start 5000, end 5540, response 540, deadline 700 µs</title>
+<rect x="541.60000" y="242" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="565.36" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+</g>
+<g><title>0x600 routine | release 2800, start 5540, end 6080, response 3280, deadline 1500 µs</title>
+<rect x="589.12000" y="242" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="612.88" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+<path fill="#c03921" d="M612.88 286l6 10h-12z"/>
+</g>
+<g><title>0x600 routine | release 4200, start 6080, end 6620, response 2420, deadline 1500 µs</title>
+<rect x="636.64000" y="242" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="660.40" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+<path fill="#c03921" d="M660.40 286l6 10h-12z"/>
+</g>
+<g><title>0x600 routine | release 8200, start 8200, end 8740, response 540, deadline 1500 µs</title>
+<rect x="823.20000" y="242" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="846.96" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+</g>
+<g><title>0x100 urgent | release 9000, start 9000, end 9540, response 540, deadline 700 µs</title>
+<rect x="893.60000" y="242" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="917.36" y="267" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+</g>
+<text x="36.00" y="347" fill="#112e47" font-size="18" font-weight="700" text-anchor="start">1,080 µs</text>
+<text x="36.00" y="370" fill="#4c657a" font-size="14" font-weight="400" text-anchor="start">4 late / 10</text>
+<rect x="172" y="334" width="880" height="40" fill="#e5ebf1"/>
+<g><title>0x100 urgent | release 1000, start 1000, end 1540, response 540, deadline 700 µs</title>
+<rect x="189.60000" y="334" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="213.36" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+</g>
+<g><title>0x600 routine | release 800, start 1540, end 2080, response 1280, deadline 1500 µs</title>
+<rect x="237.12000" y="334" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="260.88" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+</g>
+<g><title>0x280 peer | release 2950, start 2950, end 3490, response 540, deadline 2000 µs</title>
+<rect x="361.20000" y="334" width="47.52000" height="40" fill="#77519c" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="384.96" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">280</text>
+</g>
+<g><title>0x100 urgent | release 3000, start 3490, end 4030, response 1030, deadline 700 µs</title>
+<rect x="408.72000" y="334" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="432.48" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+<path fill="#c03921" d="M432.48 378l6 10h-12z"/>
+</g>
+<g><title>0x300 peer | release 3100, start 4030, end 4570, response 1470, deadline 2000 µs</title>
+<rect x="456.24000" y="334" width="47.52000" height="40" fill="#77519c" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="480.00" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">300</text>
+</g>
+<g><title>0x100 urgent | release 5000, start 5000, end 5540, response 540, deadline 700 µs</title>
+<rect x="541.60000" y="334" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="565.36" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+</g>
+<g><title>0x600 routine | release 2800, start 5540, end 6080, response 3280, deadline 1500 µs</title>
+<rect x="589.12000" y="334" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="612.88" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+<path fill="#c03921" d="M612.88 378l6 10h-12z"/>
+</g>
+<g><title>0x600 routine | release 4200, start 6080, end 6620, response 2420, deadline 1500 µs</title>
+<rect x="636.64000" y="334" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="660.40" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+<path fill="#c03921" d="M660.40 378l6 10h-12z"/>
+</g>
+<g><title>0x100 urgent | release 9000, start 9000, end 9540, response 540, deadline 700 µs</title>
+<rect x="893.60000" y="334" width="47.52000" height="40" fill="#1555a5" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="917.36" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">100</text>
+</g>
+<g><title>0x600 routine | release 8200, start 9540, end 10080, response 1880, deadline 1500 µs</title>
+<rect x="941.12000" y="334" width="47.52000" height="40" fill="#007968" stroke="#f8fafc" stroke-width="0.8"/>
+<text x="964.88" y="359" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">600</text>
+<path fill="#c03921" d="M964.88 378l6 10h-12z"/>
+</g>
+<text x="36.00" y="447" fill="#4c657a" font-size="14" font-weight="400" text-anchor="start">Elapsed time in µs from first release at 800 µs</text>
+<text x="1052.00" y="447" fill="#4c657a" font-size="14" font-weight="400" text-anchor="end">Labels show hexadecimal IDs where space allows</text>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "can-guard-replay"
+dynamic = ["version"]
+description = "Offline Classical CAN scheduling, timeline charts and deadline analysis"
+requires-python = ">=3.9"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["can-bus", "simulation", "embedded", "scheduling"]
+
+[project.urls]
+Repository = "https://github.com/adityasarde007/can-guard-replay"
+Issues = "https://github.com/adityasarde007/can-guard-replay/issues"
+
+[project.scripts]
+can-guard = "can_guard:main"
+can-guard-compare = "compare_capture:main"
+
+[tool.setuptools]
+py-modules = ["can_guard", "guard_chart", "compare_capture"]
+
+[tool.setuptools.dynamic]
+version = {attr = "can_guard.__version__"}
